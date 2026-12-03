@@ -12,13 +12,14 @@ An Astro site (server, Node) on top of Rivil ERP. The content (pages, posts, men
 - `src/pages/api/rivil/[...path].ts`: the proxy to the ERP modules (forms, booking, stay, careers, reviews, events, newsletter). The browser calls `/api/rivil/<module>/...`, the same paths as `/api/site/v1/<module>/...` in the ERP.
 - `@rivil-solutions/site-kit`: the API client, cache, languages, SEO, images, webhook. Do not copy it into the project and do not write another `fetch` client for the ERP.
 
-## Modules (booking, stay, careers, reviews, events, newsletter)
+## Modules (booking, stay, careers, reviews, events, newsletter, shop, courses)
 
 - Add them with `npx rivil add <module>` (`npx rivil list` shows them): it copies the pages into `src/pages` and the components into `src/components/rivil`. The files belong to the site: change them freely, design included.
-- The logic (steps, free slots, temporary hold, validation, submitting) lives in the kit: `@rivil-solutions/site-kit/react` (`useBooking`, `useStay`, `useApplication`, `useReview`, `useEventCheckout`). The copied components only display it. Do not rewrite the logic in a component and do not call the ERP directly from the browser.
+- The logic (steps, free slots, temporary hold, validation, submitting) lives in the kit: `@rivil-solutions/site-kit/react` (`useBooking`, `useStay`, `useApplication`, `useReview`, `useEventCheckout`, `useCart`, `useCheckout`, `useShopAccount`, `useStudentAuth`, `useCourse`, `useLessonProgress`, `useQuiz`). The copied components only display it. Do not rewrite the logic in a component and do not call the ERP directly from the browser.
 - The command prints the scopes the site key needs and the URL segments for other languages to add to `site.config.ts` (`segments`).
 - Starting theme: `npx rivil theme <name>` (aer, cabana, curte, lumen, miez, solvar).
-- The shop is not a block: start from the Casa Lumen demo.
+- `shop` (scope `site:shop`, the Shop channel linked to the site) adds the catalog, product page, cart, checkout, order page and customer account. The cart and the customer session live in httpOnly cookies; the browser calls `/api/rivil-shop/...`.
+- `courses` (scope `site:account`, the customer portal linked to the site) adds the course catalog, course page, lessons with video, files and quiz, and the student account. The browser calls `/api/rivil-courses/...`; lesson video and files are streamed through the site.
 
 ## Rules
 
@@ -30,6 +31,12 @@ An Astro site (server, Node) on top of Rivil ERP. The content (pages, posts, men
 - **HTML from the ERP** (`entry.body`) comes sanitized; render it with `set:html`. Never render HTML from anywhere else.
 - **ERP errors:** `RivilApiError` has `code` (stable, for decisions) and `message` (for people). For forms, `error.details` lists the invalid fields.
 - No em dashes (`—`) in texts. No technical messages shown to visitors.
+
+## Documentation
+
+- First read https://docs.rivil.app/llms-full.txt (all Rivil docs in one file).
+- Pack-specific trial guides: https://docs.rivil.app/start/incearca/ and the matching `guides/incercare-*` page.
+- When you do not know a field or route, read the docs or call `GET /api/site/v1/types` and OpenAPI. Do not guess paths or field names.
 
 ## Commands
 

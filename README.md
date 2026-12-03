@@ -2,7 +2,9 @@
 
 An Astro site that takes all its content from Rivil ERP, Site module: pages, posts, menus, settings, redirects, forms. You work locally, on the real data, and deploy once when it looks right.
 
-[Rivil](https://rivil.app) · [Documentation](https://docs.rivil.app/en/start/starter/) · [`@rivil-solutions/site-kit`](https://github.com/iorpaul3/rivil-site-kit)
+[Rivil](https://rivil.app) · [Documentation](https://docs.rivil.app/) · [AI assistant guide](https://docs.rivil.app/start/asistent-ai/) · [`@rivil-solutions/site-kit`](https://github.com/iorpaul3/rivil-site-kit)
+
+For AI assistants: read https://docs.rivil.app/llms-full.txt first, then `AGENTS.md` in this repo. Do not invent API fields or routes.
 
 ## Getting started
 
@@ -24,7 +26,7 @@ What shows up where:
 
 ## Modules
 
-Booking, stay, careers, reviews, events and newsletter are added with one command, which copies the pages and components into the project:
+Booking, stay, careers, reviews, events, newsletter, the shop and online courses are added with one command, which copies the pages and components into the project:
 
 ```
 npx rivil list
