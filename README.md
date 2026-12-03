@@ -2,6 +2,8 @@
 
 An Astro site that takes all its content from Rivil ERP, Site module: pages, posts, menus, settings, redirects, forms. You work locally, on the real data, and deploy once when it looks right.
 
+[Rivil](https://rivil.app) · [Documentation](https://docs.rivil.app/en/start/starter/) · [`@rivil-solutions/site-kit`](https://github.com/iorpaul3/rivil-site-kit)
+
 ## Getting started
 
 0. A new site: **Use this template** on GitHub, or without GitHub:
