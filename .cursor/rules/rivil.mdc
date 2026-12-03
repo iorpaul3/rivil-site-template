@@ -1,6 +1,6 @@
 ---
-description: Reguli pentru un site pe Rivil
+description: Rules for a site built on Rivil
 alwaysApply: true
 ---
 
-Citește `AGENTS.md` din rădăcina proiectului înainte de orice schimbare și urmează-l.
+Read `AGENTS.md` at the project root before any change and follow it.

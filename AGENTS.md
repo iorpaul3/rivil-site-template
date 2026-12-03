@@ -1,42 +1,42 @@
-# Site pe Rivil: reguli pentru asistentul AI
+# Rivil site: rules for the AI assistant
 
-Site Astro (server, Node) peste ERP-ul Rivil. Conținutul (pagini, articole, meniuri, setări, redirecturi, formulare) se scrie în ERP, modulul Site, și vine prin API-ul de site (`/api/site/v1`). Codul de aici doar îl arată.
+An Astro site (server, Node) on top of Rivil ERP. The content (pages, posts, menus, settings, redirects, forms) is written in the ERP, Site module, and comes through the site API (`/api/site/v1`). The code here only displays it.
 
-## Ce e unde
+## What is where
 
-- `src/site.config.ts`: limbile, prima pagină, cheile meniurilor, formularul de contact. Primul loc de schimbat.
-- `src/lib/rivil.ts`: clientul ERP (`content`, `modules`), limba (`t`, `lp`, `lang`), datele comune ale paginilor (`chrome()`).
-- `src/middleware.ts`: redirecturile din ERP, `/en/...`, adresa vizitatorului, anteturile de securitate. Nu ocoli middleware-ul.
-- `src/pages/[...path].astro`: orice adresă de conținut, după tiparul de adresă al tipului din ERP (`/blog/{slug}`). O pagină cu design propriu = fișier nou în `src/pages` (are prioritate) care citește intrarea cu `content.one(tip, slug, lang())`.
-- `src/components`: `EntryView`, `EntryCard`, `Picture`, `Menu`, `ContactForm`. `src/styles/global.css`: aspectul, din variabile; `src/styles/theme.css` le înlocuiește (culori, fonturi).
-- `src/pages/api/rivil/[...path].ts`: proxy-ul spre modulele ERP (formulare, programări, cazare, cariere, recenzii, evenimente, newsletter). Browserul cheamă `/api/rivil/<modul>/...`, la fel ca `/api/site/v1/<modul>/...` din ERP.
-- `@rivil-solutions/site-kit`: clientul API, memoria, limbile, SEO, poze, webhook. Nu îl copia în proiect și nu scrie alt client `fetch` spre ERP.
+- `src/site.config.ts`: languages, home page, menu keys, contact form. The first place to change.
+- `src/lib/rivil.ts`: the ERP client (`content`, `modules`), the language (`t`, `lp`, `lang`), the data shared by all pages (`chrome()`).
+- `src/middleware.ts`: ERP redirects, `/en/...`, the visitor's address, security headers. Do not bypass the middleware.
+- `src/pages/[...path].astro`: any content URL, following the URL pattern of its type in the ERP (`/blog/{slug}`). A page with its own design = a new file in `src/pages` (it takes priority) that reads the entry with `content.one(type, slug, lang())`.
+- `src/components`: `EntryView`, `EntryCard`, `Picture`, `Menu`, `ContactForm`. `src/styles/global.css`: the look, from variables; `src/styles/theme.css` overrides them (colors, fonts).
+- `src/pages/api/rivil/[...path].ts`: the proxy to the ERP modules (forms, booking, stay, careers, reviews, events, newsletter). The browser calls `/api/rivil/<module>/...`, the same paths as `/api/site/v1/<module>/...` in the ERP.
+- `@rivil-solutions/site-kit`: the API client, cache, languages, SEO, images, webhook. Do not copy it into the project and do not write another `fetch` client for the ERP.
 
-## Module (programări, cazare, cariere, recenzii, evenimente, newsletter)
+## Modules (booking, stay, careers, reviews, events, newsletter)
 
-- Le adaugi cu `npx rivil add <modul>` (`npx rivil list` le arată): copiază paginile în `src/pages` și componentele în `src/components/rivil`. Fișierele sunt ale site-ului: le schimbi liber, design inclus.
-- Logica (pași, ore libere, rezervare temporară, validări, trimitere) stă în kit: `@rivil-solutions/site-kit/react` (`useBooking`, `useStay`, `useApplication`, `useReview`, `useEventCheckout`). Componentele copiate doar o arată. Nu rescrie logica în componentă și nu chema ERP-ul direct din browser.
-- Comanda spune ce drepturi îi trebuie cheii de site și ce segmente de adresă în engleză să pui în `site.config.ts` (`segments`).
-- Aspect de pornire: `npx rivil theme <nume>` (aer, cabana, curte, lumen, miez, solvar).
-- Magazinul nu e bloc: pornește de la demo-ul Casa Lumen.
+- Add them with `npx rivil add <module>` (`npx rivil list` shows them): it copies the pages into `src/pages` and the components into `src/components/rivil`. The files belong to the site: change them freely, design included.
+- The logic (steps, free slots, temporary hold, validation, submitting) lives in the kit: `@rivil-solutions/site-kit/react` (`useBooking`, `useStay`, `useApplication`, `useReview`, `useEventCheckout`). The copied components only display it. Do not rewrite the logic in a component and do not call the ERP directly from the browser.
+- The command prints the scopes the site key needs and the URL segments for other languages to add to `site.config.ts` (`segments`).
+- Starting theme: `npx rivil theme <name>` (aer, cabana, curte, lumen, miez, solvar).
+- The shop is not a block: start from the Casa Lumen demo.
 
-## Reguli
+## Rules
 
-- **Cheia de site stă doar pe server.** Nu o pune în cod de client, în `PUBLIC_*` sau în HTML. Browserul vorbește doar cu rutele din `src/pages/api`.
-- **Datele vin din ERP, nu din cod.** Nu scrie în cod texte, prețuri, program, telefoane sau liste care există în ERP. Dacă lipsește un câmp, spune ce câmp trebuie adăugat în ERP (Site, Tipuri), nu îl inventa în cod.
-- **Nu atinge** fără motiv clar: `src/pages/api/hooks/rivil.ts` (webhook-ul care golește memoria), `src/pages/api/rivil/[...path].ts`, `src/middleware.ts`, semnăturile și cheile.
-- **Texte în ambele limbi:** `t('Română', 'English')`, în ordinea din `site.locales`. Linkurile interne se scriu fără prefix (`/contact`); middleware-ul pune `/en`.
-- **Poze:** `Picture` sau `<Image>` din `astro:assets` cu adresa din ERP; ERP-ul are deja variantele, nu adăuga prelucrare de imagini.
-- **HTML din ERP** (`entry.body`) vine curățat; arată-l cu `set:html`. Nu randa HTML venit din altă parte.
-- **Erori de la ERP:** `RivilApiError` are `code` (stabil, pentru decizii) și `message` (pentru om). La formulare, `error.details` are câmpurile greșite.
-- Fără em dash (`—`) în texte. Fără mesaje tehnice către vizitatori.
+- **The site key stays on the server.** Never put it in client code, in `PUBLIC_*` or in HTML. The browser only talks to the routes in `src/pages/api`.
+- **Data comes from the ERP, not from code.** Do not hardcode texts, prices, opening hours, phone numbers or lists that exist in the ERP. If a field is missing, say which field to add in the ERP (Site, Types); do not invent it in code.
+- **Do not touch** without a clear reason: `src/pages/api/hooks/rivil.ts` (the webhook that clears the cache), `src/pages/api/rivil/[...path].ts`, `src/middleware.ts`, signatures and keys.
+- **Texts in every site language:** `t('Română', 'English')`, in the order of `site.locales`. Internal links are written without a prefix (`/contact`); the middleware adds `/en`.
+- **Images:** `Picture` or `<Image>` from `astro:assets` with the ERP address; the ERP already has the variants, do not add image processing.
+- **HTML from the ERP** (`entry.body`) comes sanitized; render it with `set:html`. Never render HTML from anywhere else.
+- **ERP errors:** `RivilApiError` has `code` (stable, for decisions) and `message` (for people). For forms, `error.details` lists the invalid fields.
+- No em dashes (`—`) in texts. No technical messages shown to visitors.
 
-## Comenzi
+## Commands
 
-- `npm run dev`: site-ul local pe http://localhost:4321, cu datele reale din ERP.
-- `npm run check`: tipurile. Rulează-l înainte să spui că e gata.
-- Nu face deploy din editor: lucrezi local până arată bine, apoi un singur deploy.
+- `npm run dev`: the site locally on http://localhost:4321, with the real ERP data.
+- `npm run check`: types. Run it before saying something is done.
+- Do not deploy from the editor: work locally until it looks right, then deploy once.
 
 ## MCP
 
-`.mcp.json` (Claude Code) și `.cursor/mcp.json` (Cursor) leagă asistentul de ERP-ul firmei, cu `RIVIL_API_KEY`. Îl folosești ca să vezi ce tipuri, câmpuri și intrări există. Nu crea și nu șterge conținut prin MCP fără să întrebi.
+`.mcp.json` (Claude Code) and `.cursor/mcp.json` (Cursor) connect the assistant to the company's ERP with `RIVIL_API_KEY`. Use it to see which types, fields and entries exist. Do not create or delete content through MCP without asking.
