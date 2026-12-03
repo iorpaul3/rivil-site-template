@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rivil": {
+      "url": "https://erp.rivil.app/api/mcp",
+      "headers": { "Authorization": "Bearer ${env:RIVIL_API_KEY}" }
+    }
+  }
+}

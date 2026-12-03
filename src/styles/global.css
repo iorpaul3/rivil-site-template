@@ -1,0 +1,71 @@
+/* Aspect neutru, de pornire. Culorile și fonturile se schimbă din variabilele de mai jos. */
+:root {
+  --bg: #ffffff;
+  --fg: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #1f2937;
+  --accent-fg: #ffffff;
+  --radius: 10px;
+  --wrap: 1120px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--font); display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; padding: 48px 0 72px; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; font-family: var(--font-display, var(--font)); }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 16px; }
+
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--bg); padding: 8px 12px; z-index: 10; }
+
+.site-header { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.site-header .row { justify-content: space-between; }
+.brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; flex-wrap: wrap; }
+.menu a { text-decoration: none; color: var(--muted); }
+.menu a:hover, .menu a[aria-current='page'] { color: var(--fg); }
+.menu li { position: relative; }
+.submenu { display: none; position: absolute; top: 100%; left: 0; list-style: none; margin: 0; padding: 8px 0; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); min-width: 200px; z-index: 5; }
+.submenu a { display: block; padding: 6px 14px; }
+.menu li:hover > .submenu, .menu li:focus-within > .submenu { display: block; }
+.langs { display: flex; gap: 10px; font-size: 0.85rem; }
+.langs a { text-decoration: none; color: var(--muted); }
+.langs a[aria-current='true'] { color: var(--fg); font-weight: 600; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+.site-footer .row { justify-content: space-between; }
+
+.entry { max-width: 760px; }
+.entry time { color: var(--muted); font-size: 0.9rem; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.hero { border-radius: var(--radius); margin: 24px 0; width: 100%; }
+.prose img { border-radius: var(--radius); }
+.prose iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; }
+.card img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.card-body { padding: 16px 18px; }
+.card h2 { font-size: 1.15rem; margin: 0 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.pager { display: flex; gap: 16px; justify-content: center; align-items: center; margin-top: 32px; }
+
+.empty { text-align: center; padding: 48px 0; }
+.btn { display: inline-block; background: var(--accent); color: var(--accent-fg); border: 0; border-radius: var(--radius); padding: 12px 22px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+.form { display: grid; gap: 14px; margin-top: 32px; max-width: 560px; }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.form input, .form textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--fg); }
+.form .btn { justify-self: start; }
+.form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.form .hp { position: absolute; left: -9999px; }
+.form-status.error { color: #b91c1c; }

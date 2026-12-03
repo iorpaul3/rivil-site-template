@@ -1,0 +1,88 @@
+---
+import { resolvePath, type ContentType, type Entry } from '@rivil-solutions/site-kit'
+
+import Base from '@/layouts/Base.astro'
+import ContactForm from '@/components/ContactForm.astro'
+import EntryCard from '@/components/EntryCard.astro'
+import EntryView from '@/components/EntryView.astro'
+import NotFound from '@/components/NotFound.astro'
+import { content, entryHref, i18n, lang, listPath, t } from '@/lib/rivil'
+import { site, type Locale } from '@/site.config'
+
+/**
+ * Toate paginile de conținut, după tiparul de adresă al fiecărui tip din ERP (Site, Tipuri): `/despre` (pagină),
+ * `/blog` (lista articolelor), `/blog/salut` (un articol). O pagină anume cu fișierul ei (`src/pages/despre.astro`) are prioritate.
+ */
+const path = '/' + (Astro.params.path ?? '').replace(/\/+$/, '')
+const l = lang()
+const types = await content.types()
+
+/** Adresele intrării în fiecare limbă, pentru hreflang și schimbarea limbii. */
+const alternatesOf = (type: ContentType, e: Entry) =>
+  Object.fromEntries(Object.entries({ ...e.locales, [l]: e.slug }).filter(([x]) => i18n.locales.includes(x as Locale)).map(([x, slug]) => [x, type.url_pattern!.replace('{slug}', slug)])) as Partial<Record<Locale, string>>
+
+let view: { kind: 'entry'; type: ContentType; entry: Entry } | { kind: 'list'; type: ContentType; items: Entry[]; page: number; pages: number } | { kind: 'home'; entry: Entry | null } | null = null
+
+if (path === '/') {
+  view = { kind: 'home', entry: await content.one(site.home.type, site.home.slug, l) }
+} else {
+  const hit = resolvePath(types, path)
+  const entry = hit ? await content.one(hit.type.key, hit.slug, l) : null
+  if (hit && entry) view = { kind: 'entry', type: hit.type, entry }
+  else {
+    const type = types.find((x) => listPath(x) === path)
+    if (type) {
+      const page = Math.max(1, Number(Astro.url.searchParams.get('page')) || 1)
+      const r = await content.list(type.key, l, { per_page: site.perPage, page })
+      view = { kind: 'list', type, items: r.items, page, pages: Math.max(1, Math.ceil(r.total / site.perPage)) }
+    }
+  }
+}
+
+if (!view) Astro.response.status = 404
+const isContact = view?.kind === 'entry' && view.entry.slug === 'contact'
+---
+{view?.kind === 'home' && (
+  view.entry ? (
+    <Base title={view.entry.seo?.title ?? undefined} description={view.entry.seo?.description ?? view.entry.excerpt} image={view.entry.featured_image?.url} noindex={view.entry.seo?.noindex}>
+      <EntryView entry={view.entry} />
+    </Base>
+  ) : (
+    <Base>
+      <section class="wrap empty">
+        <h1>{t('Bine ai venit', 'Welcome')}</h1>
+        {import.meta.env.DEV && <p class="muted">Creează în ERP, Site, o intrare de tip „{site.home.type}” cu slug-ul „{site.home.slug}”: ea devine prima pagină. Se schimbă în src/site.config.ts.</p>}
+      </section>
+    </Base>
+  )
+)}
+
+{view?.kind === 'entry' && (
+  <Base title={view.entry.seo?.title ?? view.entry.title} description={view.entry.seo?.description ?? view.entry.excerpt} image={view.entry.featured_image?.url} noindex={view.entry.seo?.noindex} alternates={alternatesOf(view.type, view.entry)}>
+    <EntryView entry={view.entry} dated={listPath(view.type) !== null}>
+      {isContact && <ContactForm />}
+    </EntryView>
+  </Base>
+)}
+
+{view?.kind === 'list' && (
+  <Base title={view.type.label_plural}>
+    <section class="wrap">
+      <h1>{view.type.label_plural}</h1>
+      {view.items.length ? (
+        <div class="grid">{view.items.map((e) => <EntryCard entry={e} href={entryHref(view.type, e)} />)}</div>
+      ) : (
+        <p class="muted">{t('Nu e nimic publicat încă.', 'Nothing published yet.')}</p>
+      )}
+      {view.pages > 1 && (
+        <nav class="pager" aria-label={t('Pagini', 'Pages')}>
+          {view.page > 1 && <a href={`?page=${view.page - 1}`} rel="prev">{t('Înapoi', 'Previous')}</a>}
+          <span>{view.page} / {view.pages}</span>
+          {view.page < view.pages && <a href={`?page=${view.page + 1}`} rel="next">{t('Înainte', 'Next')}</a>}
+        </nav>
+      )}
+    </section>
+  </Base>
+)}
+
+{!view && <NotFound />}

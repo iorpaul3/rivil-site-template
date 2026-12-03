@@ -1,0 +1,21 @@
+---
+import type { Entry } from '@rivil-solutions/site-kit'
+
+import Picture from '@/components/Picture.astro'
+import { lang } from '@/lib/rivil'
+
+/** O intrare din ERP: titlu, poză, corp. Corpul vine curățat de ERP; câmpurile proprii ale tipului sunt în `entry.fields`. */
+type Props = { entry: Entry; dated?: boolean }
+const { entry, dated = false } = Astro.props
+const date = dated && entry.published_at ? new Date(entry.published_at).toLocaleDateString(lang(), { day: 'numeric', month: 'long', year: 'numeric' }) : null
+---
+<article class="entry wrap">
+  <header>
+    <h1>{entry.title}</h1>
+    {date && <time datetime={entry.published_at}>{date}</time>}
+    {entry.excerpt && <p class="lead">{entry.excerpt}</p>}
+  </header>
+  {entry.featured_image && <Picture img={entry.featured_image} width={1200} eager class="hero" />}
+  {entry.body && <div class="prose" set:html={entry.body} />}
+  <slot />
+</article>

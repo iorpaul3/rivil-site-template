@@ -1,0 +1,11 @@
+---
+import Base from '@/layouts/Base.astro'
+import { lp, t } from '@/lib/rivil'
+---
+<Base title={t('Pagina nu există', 'Page not found')} noindex>
+  <section class="wrap empty">
+    <h1>{t('Pagina nu există', 'Page not found')}</h1>
+    <p class="muted">{t('Adresa s-a schimbat sau pagina a fost scoasă.', 'The address has changed or the page was removed.')}</p>
+    <a class="btn" href={lp('/')}>{t('Prima pagină', 'Home page')}</a>
+  </section>
+</Base>

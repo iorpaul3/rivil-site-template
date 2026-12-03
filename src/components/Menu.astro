@@ -1,0 +1,23 @@
+---
+import type { MenuItem } from '@rivil-solutions/site-kit'
+
+/** Un meniu din ERP (Site, Meniuri), cu un nivel de submeniu. Linkurile interne primesc prefixul limbii în middleware. */
+type Props = { items: MenuItem[] }
+const { items } = Astro.props
+const here = Astro.url.pathname.replace(/\/+$/, '') || '/'
+const ext = (i: MenuItem) => (i.new_tab ? { target: '_blank', rel: 'noopener' } : {})
+---
+{items.length > 0 && (
+  <ul class="menu">
+    {items.map((i) => (
+      <li>
+        <a href={i.url} aria-current={i.url === here ? 'page' : undefined} {...ext(i)}>{i.label}</a>
+        {i.children?.length ? (
+          <ul class="submenu">
+            {i.children.map((c) => <li><a href={c.url} {...ext(c)}>{c.label}</a></li>)}
+          </ul>
+        ) : null}
+      </li>
+    ))}
+  </ul>
+)}

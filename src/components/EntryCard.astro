@@ -1,0 +1,15 @@
+---
+import type { Entry } from '@rivil-solutions/site-kit'
+
+import Picture from '@/components/Picture.astro'
+
+type Props = { entry: Entry; href: string }
+const { entry, href } = Astro.props
+---
+<a class="card" href={href}>
+  {entry.featured_image && <Picture img={entry.featured_image} width={480} sizes="(max-width: 640px) 100vw, 33vw" />}
+  <div class="card-body">
+    <h2>{entry.title}</h2>
+    {entry.excerpt && <p>{entry.excerpt}</p>}
+  </div>
+</a>

@@ -1,0 +1,47 @@
+---
+import { lang, t } from '@/lib/rivil'
+import { site } from '@/site.config'
+
+/** Formularul de contact: ajunge în ERP, Site, Cereri (și mai departe în CRM, dacă firma îl are legat). */
+type Props = { form?: string }
+const { form = site.contactForm } = Astro.props
+---
+<form class="form" data-rivil-form={form} data-lang={lang()} novalidate>
+  <label>{t('Nume', 'Name')}<input name="name" autocomplete="name" required /></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+  <label>{t('Telefon', 'Phone')}<input name="phone" type="tel" autocomplete="tel" /></label>
+  <label>{t('Mesaj', 'Message')}<textarea name="message" rows="5" required></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+  <button class="btn" type="submit">{t('Trimite', 'Send')}</button>
+  <p class="form-status" role="status" hidden></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-rivil-form]')) {
+    const en = form.dataset.lang === 'en'
+    const status = form.querySelector<HTMLElement>('.form-status')!
+    const say = (text: string, error = false) => {
+      status.hidden = false
+      status.textContent = text
+      status.classList.toggle('error', error)
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      if (!form.reportValidity()) return
+      const button = form.querySelector('button')!
+      button.disabled = true
+      const body = { ...Object.fromEntries(new FormData(form)), page: location.pathname }
+      try {
+        const res = await fetch(`/api/rivil/forms/${form.dataset.rivilForm}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        const out = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(out.error?.message || (en ? 'The message was not sent.' : 'Mesajul nu a fost trimis.'))
+        form.reset()
+        say(en ? 'Thank you, we will get back to you soon.' : 'Mulțumim, revenim în curând.')
+      } catch (err) {
+        say(err instanceof Error ? err.message : String(err), true)
+      } finally {
+        button.disabled = false
+      }
+    })
+  }
+</script>
