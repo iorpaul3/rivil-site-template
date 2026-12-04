@@ -48,7 +48,7 @@ Also optional: the server key in `ANALYTICS_SERVER_KEY` (same page, "Generate ke
 
 ## Deploying
 
-`npm run build`, then `node dist/server/entry.mjs` (or the image from the `Dockerfile`). On the server, set the same variables as in `.env`, plus `SITE_INDEX=true` on the final domain only.
+`npm run build`, then `node dist/server/entry.mjs` (or the image from the `Dockerfile`). On the server, set the same variables as in `.env` as runtime variables (they are read on each request, not at build time), plus `SITE_INDEX=true` on the final domain only.
 
 ## License
 

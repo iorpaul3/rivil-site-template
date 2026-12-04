@@ -1,18 +1,18 @@
-/** Ce se schimbă de la un site la altul. Datele (pagini, meniuri, setări) vin din ERP, nu de aici. */
+/** What differs from one site to another. The data (pages, menus, settings) comes from the ERP, not from here. */
 export const site = {
-  /** Numele, când setările site-ului din ERP nu au unul. */
+  /** Used when the site settings in the ERP have no name. */
   name: 'Site Rivil',
-  /** Limbile site-ului, prima fără prefix în adresă. Trebuie să fie limbi active pe site în ERP. */
+  /** The first one has no URL prefix. They must be active languages of the site in the ERP. */
   locales: ['ro', 'en'] as const,
-  /** Primul segment al adresei în celelalte limbi (`/programare` -> `/en/booking`). `rivil add` spune ce să adaugi aici. */
+  /** The first path segment in the other languages (`/programare` -> `/en/booking`). `rivil add` tells you what to add here. */
   segments: { en: {} } as Record<string, Record<string, string>>,
-  /** Prima pagină: intrarea cu acest slug din tipul dat. */
+  /** The home page: the entry with this slug, of this type. */
   home: { type: 'page', slug: 'acasa' },
-  /** Câte intrări pe o pagină de listă (`/blog`). */
+  /** Entries per list page (`/blog`). */
   perPage: 12,
-  /** Cheile meniurilor din ERP (Site, Meniuri). */
+  /** Menu keys in the ERP (Site, Menus). */
   menus: { header: 'header', footer: 'footer' },
-  /** Formularul de contact din ERP (Site, Formulare). */
+  /** The contact form key in the ERP (Site, Forms). */
   contactForm: 'contact',
 }
 

@@ -12,10 +12,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Strict-Transport-Security': 'max-age=15552000',
 }
 
-/**
- * Pe fiecare cerere: redirecturile din ERP, limba din prefix (`/en/...` se servește de aceleași pagini), adresa vizitatorului,
- * afișarea numărată din server (pentru cine n-a acceptat statisticile), linkurile interne cu prefixul limbii și anteturile de securitate.
- */
+/** `/en/...` is served by the same pages as the default language; internal links get the prefix back afterwards. */
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const { pathname, search } = ctx.url
   const l = i18n.langOf(pathname)

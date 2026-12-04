@@ -7,7 +7,7 @@ RUN npm run build && npm prune --omit=dev
 
 FROM node:22-alpine
 WORKDIR /app
-# ERP_URL, ERP_SITE_KEY, ERP_WEBHOOK_SECRET, PUBLIC_SITE_URL and SITE_INDEX are set on the server, at runtime
+# the variables from .env are read at runtime, not at build time
 ENV HOST=0.0.0.0 PORT=4321 NODE_ENV=production
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/node_modules ./node_modules

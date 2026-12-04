@@ -4,7 +4,6 @@ import { sitemapResponse, type SitemapEntry } from '@rivil-solutions/site-kit'
 import { content, i18n, indexable, listPath, siteUrl } from '@/lib/rivil'
 import type { Locale } from '@/site.config'
 
-/** Sitemap din ce e publicat în ERP: prima pagină, listele tipurilor și fiecare intrare, cu perechile din celelalte limbi. */
 export const GET: APIRoute = async () => {
   if (!indexable()) return new Response('Not found', { status: 404 })
   const [map, types] = await Promise.all([content.sitemap(), content.types()])

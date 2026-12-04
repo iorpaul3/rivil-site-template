@@ -9,8 +9,8 @@ export default defineConfig({
   server: { port: 4321 },
   devToolbar: { enabled: false },
   build: { inlineStylesheets: 'always' },
-  // pozele din ERP au deja variantele lor: <Image> alege varianta, nu prelucrează nimic pe serverul site-ului
+  // ERP images already come in several sizes: <Image> picks one, nothing is processed here
   image: { service: { entrypoint: '@rivil-solutions/site-kit/astro-image' } },
-  // un singur React, și când kitul e legat local (`file:`) cu propriul node_modules
+  // one React copy, even when the kit is linked locally (`file:`) with its own node_modules
   vite: { resolve: { dedupe: ['react', 'react-dom'] } },
 })

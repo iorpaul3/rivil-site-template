@@ -1,1 +1,1 @@
-/* Aspectul site-ului: variabilele de aici le înlocuiesc pe cele din global.css. `npx rivil theme <nume>` pune unul de pornire (`npx rivil list` le arată). */
+/* Overrides the variables in global.css. `npx rivil theme <name>` writes a starting theme here (`npx rivil list` shows them). */

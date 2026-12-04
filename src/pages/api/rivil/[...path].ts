@@ -4,10 +4,10 @@ import { siteProxy } from '@rivil-solutions/site-kit'
 import { client, siteUrl } from '@/lib/rivil'
 
 /**
- * Formularele din browser (contact, programări, aplicări, bilete...) ajung în ERP prin această rută, ca cheia de site să rămână pe server.
- * Trec doar rutele publice ale modulelor (`MODULE_ROUTES` din kit); ce poate cheia hotărăsc drepturile ei din ERP.
+ * Browser forms (contact, booking, applications, tickets...) reach the ERP through here, so the site key stays on the server.
+ * Only the modules' public routes pass (`MODULE_ROUTES` from the kit); the key's scopes in the ERP decide the rest.
  */
-// Astro vede cererea ca venind pe localhost (nu are încredere în antetul Host), deci adresa publică a site-ului se spune explicit
+// Astro sees the request as coming to localhost (it does not trust the Host header), so the public address is passed explicitly
 const proxy = siteProxy({ client, origins: [siteUrl()] })
 
 export const ALL: APIRoute = ({ request, params, clientAddress }) => proxy({ request, path: params.path, clientAddress })

@@ -10,14 +10,13 @@ import { content, entryHref, i18n, lang, listPath, t } from '@/lib/rivil'
 import { site, type Locale } from '@/site.config'
 
 /**
- * Toate paginile de conținut, după tiparul de adresă al fiecărui tip din ERP (Site, Tipuri): `/despre` (pagină),
- * `/blog` (lista articolelor), `/blog/salut` (un articol). O pagină anume cu fișierul ei (`src/pages/despre.astro`) are prioritate.
+ * Every content page, following each ERP type's URL pattern (Site, Types): `/about` (a page), `/blog` (the list),
+ * `/blog/hello` (an entry). A page with its own file (`src/pages/about.astro`) takes precedence.
  */
 const path = '/' + (Astro.params.path ?? '').replace(/\/+$/, '')
 const l = lang()
 const types = await content.types()
 
-/** Adresele intrării în fiecare limbă, pentru hreflang și schimbarea limbii. */
 const alternatesOf = (type: ContentType, e: Entry) =>
   Object.fromEntries(Object.entries({ ...e.locales, [l]: e.slug }).filter(([x]) => i18n.locales.includes(x as Locale)).map(([x, slug]) => [x, type.url_pattern!.replace('{slug}', slug)])) as Partial<Record<Locale, string>>
 
@@ -51,7 +50,7 @@ const isContact = view?.kind === 'entry' && view.entry.slug === 'contact'
     <Base>
       <section class="wrap empty">
         <h1>{t('Bine ai venit', 'Welcome')}</h1>
-        {import.meta.env.DEV && <p class="muted">Creează în ERP, Site, o intrare de tip „{site.home.type}” cu slug-ul „{site.home.slug}”: ea devine prima pagină. Se schimbă în src/site.config.ts.</p>}
+        {import.meta.env.DEV && <p class="muted">Create an entry of type "{site.home.type}" with the slug "{site.home.slug}" in the ERP, Site: it becomes the home page. Change it in src/site.config.ts.</p>}
       </section>
     </Base>
   )

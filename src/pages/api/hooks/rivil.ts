@@ -4,8 +4,8 @@ import { rivilWebhookHandler } from '@rivil-solutions/site-kit'
 import { client, webhookSecret } from '@/lib/rivil'
 
 /**
- * Webhook-ul din fișa site-ului în ERP (evenimentele `content.*`), cu adresa `<site>/api/hooks/rivil`.
- * La o publicare se cere din nou tot ce e în memorie; până vine răspunsul, vizitatorii văd varianta veche, nu o pagină goală.
+ * The webhook from the site's page in the ERP (`content.*` events), at `<site>/api/hooks/rivil`.
+ * On publish the cache is refetched; until then visitors see the previous version, not an empty page.
  */
 const handle = rivilWebhookHandler(webhookSecret, (e) => {
   if (e.type.startsWith('content.')) client.purge()

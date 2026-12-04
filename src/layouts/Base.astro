@@ -12,7 +12,7 @@ type Props = {
   description?: string | null
   image?: string | null
   noindex?: boolean
-  /** Adresa paginii în fiecare limbă, fără prefix (`{ ro: '/despre', en: '/about' }`). Lipsă: aceeași adresă în toate limbile. */
+  /** The page path in each language, without prefix (`{ ro: '/despre', en: '/about' }`). Omitted: the same path in all languages. */
   alternates?: Partial<Record<Locale, string>>
 }
 

@@ -1,7 +1,7 @@
 ---
 import type { MenuItem } from '@rivil-solutions/site-kit'
 
-/** Un meniu din ERP (Site, Meniuri), cu un nivel de submeniu. Linkurile interne primesc prefixul limbii în middleware. */
+/** One submenu level. The middleware adds the language prefix to internal links. */
 type Props = { items: MenuItem[] }
 const { items } = Astro.props
 const here = Astro.url.pathname.replace(/\/+$/, '') || '/'

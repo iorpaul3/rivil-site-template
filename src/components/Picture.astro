@@ -1,7 +1,6 @@
 ---
 import { imageAt, imageWidths, type Img } from '@rivil-solutions/site-kit'
 
-/** O poză din ERP: varianta potrivită lățimii, fără prelucrare pe serverul site-ului. */
 type Props = { img: Img; width: number; sizes?: string; eager?: boolean; class?: string }
 const { img, width, sizes = '100vw', eager = false, class: cls } = Astro.props
 const widths = imageWidths(img.url, [width, width * 2])

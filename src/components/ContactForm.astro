@@ -2,7 +2,7 @@
 import { lang, t } from '@/lib/rivil'
 import { site } from '@/site.config'
 
-/** Formularul de contact: ajunge în ERP, Site, Cereri (și mai departe în CRM, dacă firma îl are legat). */
+/** Sent to the ERP, Site, Submissions (and in the CRM, if the company has one linked). */
 type Props = { form?: string }
 const { form = site.contactForm } = Astro.props
 ---
@@ -30,7 +30,6 @@ const { form = site.contactForm } = Astro.props
       if (!form.reportValidity()) return
       const button = form.querySelector('button')!
       button.disabled = true
-      // cu statisticile pornite, cererea pleacă și cu vizita din care a venit
       const visit = (window as { rivil?: { visitId?: () => string | null } }).rivil?.visitId?.()
       const body = { ...Object.fromEntries(new FormData(form)), page: location.pathname, ...(visit && { visit_id: visit }) }
       try {
