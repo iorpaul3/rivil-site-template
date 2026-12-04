@@ -25,6 +25,8 @@ An Astro site (server, Node) on top of Rivil ERP. The content (pages, posts, men
 
 Set `PUBLIC_ANALYTICS_KEY` and the layout loads the script; nothing else is needed for page views, outbound links, downloads, forms and 404 pages. The contact form and the module hooks send the visit with each request, so the ERP knows which visit it came from. For your own form, add `visit_id: window.rivil?.visitId?.()` to the body. For video views, put `data-rivil-video={video.id}` on the `<video>` (or on the box of an embed). A/B tests: `content.experiments()` with `assignVariant`, see the kit README. Do not cache pages with a variant.
 
+`ANALYTICS_SERVER_KEY` (secret, server only) makes `src/middleware.ts` count page views of visitors who did not accept statistics, with `reportPageview` from the kit. Keep that call in the middleware and do not await it. Prerendered pages skip the middleware, so they are not counted this way.
+
 ## Rules
 
 - **The site key stays on the server.** Never put it in client code, in `PUBLIC_*` or in HTML. The browser only talks to the routes in `src/pages/api`.

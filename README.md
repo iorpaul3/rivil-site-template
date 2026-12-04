@@ -40,6 +40,8 @@ The command prints the scopes the site key needs and the URL segments for other 
 
 Optional: put the site's Rivil Analytics key in `PUBLIC_ANALYTICS_KEY` (in the ERP, Site, the site's page, "Statistics"). Cookieless; a cookie is used only with the visitor's consent and when an A/B test is running. Say so in your privacy and cookie pages.
 
+Also optional: the server key in `ANALYTICS_SERVER_KEY` (same page, "Generate key"), so the server counts page views of visitors who did not accept statistics. Without a choice in the banner they are counted with a daily hash; those who refused only as a page view, with no identifier; browsers sending Global Privacy Control or Do Not Track not at all. Mention it in your privacy policy.
+
 ## With an AI assistant (Claude Code, Cursor)
 
 `AGENTS.md` holds the project rules; the assistant reads it by itself. To let it also see what is in the ERP (types, fields, entries), set `RIVIL_API_KEY` in your environment (ERP, Settings, API: a key with access to Site only) and open the project: `.mcp.json` and `.cursor/mcp.json` connect it to the ERP.

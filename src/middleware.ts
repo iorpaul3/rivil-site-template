@@ -1,7 +1,7 @@
 import { defineMiddleware } from 'astro:middleware'
-import { ANALYTICS_ORIGIN, CONSENT_ORIGIN, matchRedirect, visitorIp } from '@rivil-solutions/site-kit'
+import { ANALYTICS_ORIGIN, CONSENT_ORIGIN, matchRedirect, reportPageview, visitorIp } from '@rivil-solutions/site-kit'
 
-import { content, i18n, indexable, visitor } from '@/lib/rivil'
+import { analyticsServerKey, content, i18n, indexable, siteUrl, visitor } from '@/lib/rivil'
 
 const SECURITY_HEADERS: Record<string, string> = {
   'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline' ${CONSENT_ORIGIN} ${ANALYTICS_ORIGIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' ${CONSENT_ORIGIN} ${ANALYTICS_ORIGIN}; frame-src https:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'`,
@@ -14,7 +14,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 
 /**
  * Pe fiecare cerere: redirecturile din ERP, limba din prefix (`/en/...` se servește de aceleași pagini), adresa vizitatorului,
- * linkurile interne cu prefixul limbii și anteturile de securitate.
+ * afișarea numărată din server (pentru cine n-a acceptat statisticile), linkurile interne cu prefixul limbii și anteturile de securitate.
  */
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const { pathname, search } = ctx.url
@@ -26,6 +26,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
   const ip = visitorIp(ctx.request, () => ctx.clientAddress)
   let res = await visitor.run(ip, () => i18n.run(l, () => next(inner !== pathname ? inner + search : undefined)))
+  void reportPageview(ctx.request, { key: analyticsServerKey(), siteUrl: siteUrl(), ip, status: res.status })
 
   const headers = new Headers(res.headers)
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v)

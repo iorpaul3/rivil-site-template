@@ -13,7 +13,7 @@
   "dependencies": {
     "@astrojs/node": "^11.1.13",
     "@astrojs/react": "^7.1.9",
-    "@rivil-solutions/site-kit": "^0.3.1",
+    "@rivil-solutions/site-kit": "^0.4.0",
     "astro": "^7.4.12",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
