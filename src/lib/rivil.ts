@@ -21,6 +21,7 @@ export const modules = createModulesApi(client)
 export const siteUrl = () => (env('PUBLIC_SITE_URL') || 'http://localhost:4321').replace(/\/+$/, '')
 export const indexable = () => env('SITE_INDEX') === 'true'
 export const consentKey = () => env('PUBLIC_CONSENT_KEY')
+export const analyticsKey = () => env('PUBLIC_ANALYTICS_KEY')
 export const webhookSecret = () => env('ERP_WEBHOOK_SECRET')
 
 export type Chrome = { name: string; settings: Record<string, Record<string, unknown>>; header: MenuItem[]; footer: MenuItem[] }

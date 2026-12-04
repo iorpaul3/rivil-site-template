@@ -30,7 +30,9 @@ const { form = site.contactForm } = Astro.props
       if (!form.reportValidity()) return
       const button = form.querySelector('button')!
       button.disabled = true
-      const body = { ...Object.fromEntries(new FormData(form)), page: location.pathname }
+      // cu statisticile pornite, cererea pleacă și cu vizita din care a venit
+      const visit = (window as { rivil?: { visitId?: () => string | null } }).rivil?.visitId?.()
+      const body = { ...Object.fromEntries(new FormData(form)), page: location.pathname, ...(visit && { visit_id: visit }) }
       try {
         const res = await fetch(`/api/rivil/forms/${form.dataset.rivilForm}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
         const out = await res.json().catch(() => ({}))

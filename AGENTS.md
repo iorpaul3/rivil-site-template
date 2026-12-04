@@ -21,6 +21,10 @@ An Astro site (server, Node) on top of Rivil ERP. The content (pages, posts, men
 - `shop` (scope `site:shop`, the Shop channel linked to the site) adds the catalog, product page, cart, checkout, order page and customer account. The cart and the customer session live in httpOnly cookies; the browser calls `/api/rivil-shop/...`.
 - `courses` (scope `site:account`, the customer portal linked to the site) adds the course catalog, course page, lessons with video, files and quiz, and the student account. The browser calls `/api/rivil-courses/...`; lesson video and files are streamed through the site.
 
+## Statistics (Rivil Analytics)
+
+Set `PUBLIC_ANALYTICS_KEY` and the layout loads the script; nothing else is needed for page views, outbound links, downloads, forms and 404 pages. The contact form and the module hooks send the visit with each request, so the ERP knows which visit it came from. For your own form, add `visit_id: window.rivil?.visitId?.()` to the body. For video views, put `data-rivil-video={video.id}` on the `<video>` (or on the box of an embed). A/B tests: `content.experiments()` with `assignVariant`, see the kit README. Do not cache pages with a variant.
+
 ## Rules
 
 - **The site key stays on the server.** Never put it in client code, in `PUBLIC_*` or in HTML. The browser only talks to the routes in `src/pages/api`.

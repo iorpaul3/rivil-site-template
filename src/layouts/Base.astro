@@ -1,10 +1,10 @@
 ---
-import { consentScriptUrl } from '@rivil-solutions/site-kit'
+import { analyticsScriptUrl, consentScriptUrl } from '@rivil-solutions/site-kit'
 
 import '@/styles/global.css'
 import '@/styles/theme.css'
 import Menu from '@/components/Menu.astro'
-import { chrome, consentKey, i18n, indexable, lang, lp, siteUrl, t } from '@/lib/rivil'
+import { analyticsKey, chrome, consentKey, i18n, indexable, lang, lp, siteUrl, t } from '@/lib/rivil'
 import type { Locale } from '@/site.config'
 
 type Props = {
@@ -25,6 +25,7 @@ const abs = (path: string, x: Locale) => siteUrl() + i18n.pathIn(path, x)
 const fullTitle = title && title !== c.name ? `${title} | ${c.name}` : c.name
 const robots = noindex || !indexable() ? 'noindex, nofollow' : 'index, follow'
 const consent = consentKey()
+const analytics = analyticsScriptUrl(analyticsKey())
 ---
 <!doctype html>
 <html lang={l}>
@@ -42,6 +43,7 @@ const consent = consentKey()
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {consent && <script is:inline src={consentScriptUrl(consent)} async></script>}
+    {analytics && <script is:inline src={analytics} defer></script>}
   </head>
   <body>
     <a class="skip" href="#main">{t('Sari la conținut', 'Skip to content')}</a>

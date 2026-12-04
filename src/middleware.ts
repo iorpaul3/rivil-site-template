@@ -1,10 +1,10 @@
 import { defineMiddleware } from 'astro:middleware'
-import { CONSENT_ORIGIN, matchRedirect, visitorIp } from '@rivil-solutions/site-kit'
+import { ANALYTICS_ORIGIN, CONSENT_ORIGIN, matchRedirect, visitorIp } from '@rivil-solutions/site-kit'
 
 import { content, i18n, indexable, visitor } from '@/lib/rivil'
 
 const SECURITY_HEADERS: Record<string, string> = {
-  'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline' ${CONSENT_ORIGIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' ${CONSENT_ORIGIN}; frame-src https:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'`,
+  'Content-Security-Policy': `default-src 'self'; script-src 'self' 'unsafe-inline' ${CONSENT_ORIGIN} ${ANALYTICS_ORIGIN}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; media-src 'self' https:; font-src 'self' data:; connect-src 'self' ${CONSENT_ORIGIN} ${ANALYTICS_ORIGIN}; frame-src https:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'`,
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',

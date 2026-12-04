@@ -36,6 +36,10 @@ npx rivil theme cabana
 
 The command prints the scopes the site key needs and the URL segments for other languages to add to `src/site.config.ts`. The copied files are yours; the logic (free slots, holds, submitting) stays in [`@rivil-solutions/site-kit`](https://github.com/iorpaul3/rivil-site-kit) and is updated with it.
 
+## Statistics
+
+Optional: put the site's Rivil Analytics key in `PUBLIC_ANALYTICS_KEY` (in the ERP, Site, the site's page, "Statistics"). Cookieless; a cookie is used only with the visitor's consent and when an A/B test is running. Say so in your privacy and cookie pages.
+
 ## With an AI assistant (Claude Code, Cursor)
 
 `AGENTS.md` holds the project rules; the assistant reads it by itself. To let it also see what is in the ERP (types, fields, entries), set `RIVIL_API_KEY` in your environment (ERP, Settings, API: a key with access to Site only) and open the project: `.mcp.json` and `.cursor/mcp.json` connect it to the ERP.
